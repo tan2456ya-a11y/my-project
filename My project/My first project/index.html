@@ -1,0 +1,1054 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bungee+Spice&family=Delius&family=Pacifico&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+        integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Elderly Nursing & Healthcare Assistance Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 62.5%;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: "Pacifico", cursive;
+        }
+
+        p,
+        li,
+        a {
+            font-family: "Meie Script", cursive;
+            font-size: 1.8rem;
+            letter-spacing: 0.1rem;
+            font-weight: 400;
+            color: var(--para-color);
+            line-height: 1.5;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        li {
+            list-style: none;
+        }
+
+        /* theme */
+        :root {
+            --main-color: #0062ff;
+            --para-color: #504e4d;
+            --supporting-color: #ebfef3;
+            --font-color: #424242;
+            --bg-color: #f7fcff;
+            --heading-color: #000a19;
+            --h-color: #0a043c;
+            --white-color: #ffffff;
+            --btn-hover-bg-color: #003b99;
+            --btn-box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+            --footer-bg-color: #040d12;
+        }
+
+        /* layout */
+        .container {
+            max-width: 142rem;
+            margin: 0 auto;
+            padding: 9.6rem 2.4rem;
+        }
+
+        .section-about .container:first-child,
+        .section-blogs .container:first-child,
+        .section-courses .container:first-child,
+        .section-contact--homepage .container:first-child,
+        .section-why--choose .container:first-child {
+            padding: 6.4rem 2.4rem 2.4rem 2.4rem;
+        }
+
+        .grid {
+            display: grid;
+        }
+
+        .grid-two--cols {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .grid-three--cols {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .grid-four--cols {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        /* module/reusable */
+        .section-common-heading {
+            font-size: 3.2rem;
+            font-weight: 700;
+            text-transform: capitalize;
+        }
+
+        .section-common-subheading {
+            color: #000a19;
+        }
+
+        .section-common--title {
+            font-size: 2rem;
+            margin: 2.4rem 0 1.2rem 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1.2rem 3.2rem;
+            background-color: var(--main-color);
+            color: var(--white-color);
+            border-radius: 0.6rem;
+        }
+
+        .fa-solid {
+            padding: 2.4rem;
+            background-color: var(--supporting-color);
+            font-size: 2.4rem;
+            border-radius: 50%;
+            color: var(--h-color);
+        }
+
+        /* states */
+        .btn:hover {
+            background-color: var(--btn-hover-bg-color);
+            cursor: pointer;
+            box-shadow: var(--btn-box-shadow);
+        }
+
+        /***** navbar-section *****/
+        .section-navbar {
+            width: 100%;
+            box-shadow:
+                rgba(0, 0, 0, 0.05) 0px 6px 24px 0px,
+                rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+        }
+
+        .section-navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.8rem 2.4rem;
+        }
+
+        .section-navbar .navbar ul {
+            display: flex;
+            gap: 3.2rem;
+
+            & li a {
+                color: var(--heading-color);
+                text-transform: uppercase;
+                font-weight: 600;
+                font-size: 1.6rem;
+                display: inline-block;
+                position: relative;
+
+                &::after {
+                    content: "";
+                    position: absolute;
+                    bottom: -0.3rem;
+                    left: 0;
+                    width: 0%;
+                    border-bottom: 0.2rem solid #0062ff;
+                    transition: all 0.3s linear;
+                }
+            }
+
+            & li a:hover:after {
+                width: 100%;
+            }
+
+            /* font-size: 34px; */
+        }
+
+        /* END NAVBAR SECTION */
+        /* HERO-SECTION */
+        main {
+            position: relative;
+            background-image: linear-gradient(to top right,
+                    #3d86fa,
+                    #4484fb,
+                    #679eff,
+                    #b3d2ff,
+                    #ebf3fe);
+        }
+
+        .section-hero .grid {
+            align-items: center;
+            gap: 6.4rem;
+
+            & .hero-subheading {
+                text-transform: uppercase;
+                letter-spacing: 0.2rem;
+                font-size: 1.7rem;
+                word-spacing: 0.2rem;
+                color: var(--h-color);
+                font-weight: 700;
+            }
+
+            & .hero-heading {
+                font-size: 5.8rem;
+                /* line-height: 1.5rem; */
+                /* font-family: Georgia, 'Times New Roman', Times, serif; */
+                color: var(--h-color);
+                font-weight: 900;
+            }
+
+            & .hero-para {
+                color: var(--white-color);
+                margin: 2rem 0 4.2rem 0;
+            }
+        }
+
+        .section-hero--image img {
+            width: 500px;
+            height: 500px;
+            transform: scaleX(-1);
+        }
+
+        /* SHAPE DIVIDER */
+        .custom-shape-divider-bottom-1768920298 {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+            transform: rotate(180deg);
+        }
+
+        .custom-shape-divider-bottom-1768920298 svg {
+            position: relative;
+            display: block;
+            width: calc(190% + 1.3px);
+            height: 175px;
+        }
+
+        .custom-shape-divider-bottom-1768920298 .shape-fill {
+            fill: #ffffff;
+        }
+
+        /* END HERO-SECTION */
+        /* ABOUT SECTION STARTS */
+        .section-about .grid {
+            gap: 6.4rem;
+        }
+
+        .section-about .about-div {
+            /* align-items: center; */
+            text-align: center;
+        }
+
+        .section-about img {
+            padding: 2.4rem;
+            background-color: var(--supporting-color);
+            width: 15rem;
+            height: auto;
+            border-radius: 50%;
+            transition: all 0.3s linear;
+        }
+
+        .about-div .icon:hover>img {
+            transform: rotate(360deg);
+            background: linear-gradient(to right, #0575eb, #021b79);
+        }
+
+        /* ABOUT SECTION ENDS */
+        /* COURSE SECTION STARTS */
+
+        .section-courses {
+            background-color: var(--bg-color);
+        }
+
+        .section-courses .grid {
+            gap: 3.2rem;
+        }
+
+        .section-courses .course-div {
+            padding: 3.2rem;
+        }
+
+        .section-courses .course-div:hover {
+            box-shadow: var(--btn-box-shadow);
+        }
+
+        .course-div:nth-child(2) .icon .fa-solid {
+            color: #68bf9b;
+            background-color: #e7f6ef;
+        }
+
+        .course-div:nth-child(3) .icon .fa-solid {
+            color: #ff8b52;
+            background-color: #fbebe8;
+            ;
+        }
+
+        .course-div:nth-child(4) .icon .fa-solid {
+            color: #183d3d;
+            background-color: #ccf7f7;
+        }
+
+        .course-div:nth-child(5) .icon .fa-solid {
+            color: #d988b9;
+            background-color: rgb(247, 223, 238);
+        }
+
+        .course-div:nth-child(6) .icon .fa-solid {
+            color: #ff9b50;
+            background-color: #f6dfec;
+        }
+
+        .course-div:nth-child(7) .icon .fa-solid {
+            color: #1450a3;
+            background-color: #dce9fa;
+        }
+
+        /* COURSE SECTION ENDS */
+        /* WHY CHOOSE SECTION STARTS */
+        .section-why--choose .grid {
+            gap: 9.6rem;
+        }
+
+        .section-why--choose .text-align--right .why-choose--div {
+            display: flex;
+            flex-direction: column;
+            justify-content: start;
+            align-items: end;
+            text-align: right;
+        }
+
+        .why-choose--div {
+            margin-top: 3.2rem;
+        }
+
+        .common-text--highlight {
+            width: 6rem;
+            aspect-ratio: 1;
+            background-color: var(--supporting-color);
+            color: var(--main-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.4rem;
+            font-weight: 700;
+            border-radius: 50%;
+        }
+
+        .choose-center--div img {
+            width: 500px;
+            height: auto;
+            background-color: white;
+        }
+
+        .choose-center--div,
+        figure {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .choose-center--div figure::before,
+        .choose-center--div figure::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: var(--main-color);
+            width: 45rem;
+            height: 45rem;
+            border-radius: 50%;
+            z-index: -1;
+
+        }
+
+        .choose-center--div figure::before {
+            animation: circle 5s linear infinite;
+        }
+
+        @keyframes circle {
+            0% {
+                background-color: #b3d0ff;
+            }
+
+            25% {
+                background-color: #80b1ff;
+            }
+
+            50% {
+                background-color: #4d91ff;
+            }
+
+            75% {
+                background-color: #99c0ff;
+            }
+
+            100% {
+                background-color: #3381ff;
+            }
+        }
+
+        .choose-center--div figure::after {
+            width: 50rem;
+            height: 50rem;
+            background-color: transparent;
+            z-index: -2;
+            border: 0.5rem soli var(--supporting-color);
+        }
+
+
+        /*****WHY CHOOSE SECTION ENDS*****/
+
+        /* contact section starts */
+        .section-contact--homepage {
+            width: 60%;
+            min-height: 30rem;
+            margin: 0 auto;
+            box-shadow: rgba(60, 64, 67, 0.3)0px 1px 2px 0px,
+                rgba(60, 64, 67, 0.15)0px 2px 6px 2px;
+            border-radius: .2rem;
+            padding: 0 3.2rem;
+            position: relative;
+            bottom: -15rem;
+            z-index: 1;
+            background-color: var(--white-color);
+
+
+            & .grid {
+                align-items: center;
+                gap: 6.4rem;
+            }
+        }
+
+        .content-tittle {
+            font-size: 3.8rem;
+            line-height: 1.2;
+        }
+
+        .contact-content p {
+            margin: 1.2rem 0 2.4rem 0;
+        }
+
+        .section-contact--homepage a {
+            color: var(--white-color);
+            text-transform: capitalize;
+        }
+
+        .section-contact--homepage .fa-solid {
+            padding: 0;
+            color: var(--white-color);
+            background-color: var(--main-color);
+        }
+
+        .section-contact--homepage img {
+            width: 50%;
+            height: auto;
+
+        }
+
+        /*** contact section ends***/
+
+        /* section footer starts */
+        footer {
+            background-color: var(--footer-bg-color);
+            padding-top: 15rem;
+        }
+
+        footer * {
+            color: var(--white-color);
+        }
+
+        footer .grid {
+            text-align: right;
+        }
+
+        .footer-subheading {
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+
+        .footer-1--div p {
+            margin: 1rem 0 3.2rem 0;
+        }
+
+        .footer-1--div {
+            text-align: left;
+
+            & .social-footer--icon {
+                display: flex;
+                gap: 2.4rem;
+
+                & .fa-brands {
+                    width: 5rem;
+                    aspect-ratio: 1;
+                    background-color: var(--supporting-color);
+                    color: var(--btn-hover-bg-color);
+                    border-radius: 50%;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    transition: all 0.3s linear;
+
+                    &:hover {
+                        color: var(--supporting-color);
+                        background-color: var(--btn-hover-bg-color);
+                        rotate: 360deg;
+                    }
+                }
+            }
+        }
+
+        /* section footer ends */
+        /* SCROLLBAR SECTION STARTS HERE */
+        /* WIDTH */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        /* TRACK */
+        ::-webkit-scrollbar-track {
+            background-color: var(--supporting-color);
+        }
+
+        /* HANDLE */
+        ::-webkit-scrollbar-thumb {
+            background-color: var(--main-color);
+            border-radius: 50px;
+        }
+
+        /* HANDLE ON HOVER */
+        ::-webkit-scrollbar-thumb:hover {
+            background-color: var(--heading-color);
+        }
+
+        /* SCROLLBAR SECTION ENDS HERE */
+        /* SCROLL ANIMATION AND SCROLL SNAP */
+        /* MEDIA QUERIES SECTION */
+        @media(width <=1400px) {
+            html {
+                font-size: 56.25%;
+            }
+
+            .section-hero--image {
+                width: 90%;
+            }
+        }
+
+        @media(width <=1100px) {
+            .section-courses .grid-four--cols {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+
+            .section-why--choose {
+                & .choose-left--div {
+                    order: 2;
+                }
+
+                & .choose-right--div {
+                    order: 3;
+                }
+
+                & .choose-center--div {
+                    order: 1;
+
+                    & figure::before {
+                        width: 0;
+                        height: 0;
+                        background-color: transparent;
+                        padding: 0;
+                    }
+
+                    & figure::after {
+                        width: 0;
+                        height: 0;
+                        background-color: transparent;
+                        padding: 0;
+                    }
+                }
+            }
+        }
+
+        @media(width <=1220px) {
+            html {
+                font-size: 54%;
+            }
+
+            .section-hero--image {
+                width: 90%;
+            }
+        }
+
+        @media(width <=998px) {
+            .section-hero {
+                height: auto;
+                padding-bottom: 5rem;
+
+                & .grid-two--cols {
+                    grid-template-columns: 1fr;
+
+                    & .section-hero--content {
+                        order: 2;
+                    }
+
+                    & .section-hero--image {
+                        order: 1;
+
+                        & img {
+                            width: 50%;
+                        }
+                    }
+                }
+            }
+
+            .section-about .about-div {
+                text-align: left;
+            }
+        }
+
+        footer .grid-four--cols {
+            grid-template-columns: repeat(3, minmax(100px, 1fr));
+            text-align: left;
+
+            & .footer-1--div {
+                grid-row: 2/3;
+                grid-column: 1/-1;
+                margin-top: 6.4rem;
+            }
+        }
+
+        @media(width <=768px) {
+
+            .grid-two--cols,
+            .grid-three--cols {
+                grid-template-columns: 1fr;
+            }
+
+            .section-navbar .container {
+                display: flex;
+                flex-direction: column;
+            }
+
+            & .navbar ul {
+                gap: 2.4rem;
+            }
+
+            .section-hero .grid .hero-heading {
+                font-size: 3.8rem;
+            }
+
+            .section-why--choose {
+                & img {
+                    width: 30%;
+                }
+
+                & .grid {
+                    gap: 1.4rem;
+                }
+
+                & .text-align--right .why-choose--div {
+                    align-items: start;
+                    text-align: left;
+                }
+            }
+
+            & .navbar-brand {
+                text-align: center;
+                margin-bottom: 2.4rem;
+            }
+
+            .section-contact--homepage .btn {
+                display: block;
+                text-align: center;
+            }
+
+            :is(.section-contact--homepage) .container:first-child {
+                padding: 6.4rem 0 2.4rem 0;
+            }
+        }
+
+        /* MEDIA QUERIES SECTION ENDS */
+    </style>
+</head>
+
+<body>
+    <!-- ?start navbar section -->
+    <header class="section-navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <a href="Final project.html">
+                    <img src="https://th.bing.com/th/id/OIP.AKBheTHw8kOtgSWp5HpTEAHaHP?w=198&h=194&c=7&r=0&o=7&pid=1.7&rm=3"
+                        alt="cute dogs" width="20%" height="auto" />
+                </a>
+            </div>
+            <nav class="navbar">
+                <ul>
+                    <li class="nav-item"><a class="nav-link" href="/">HOME</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html"> ABOUT</a></li>
+                    <li class="nav-item"><a class="nav-link" href="service.html">SERVICE</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">BLOGS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">CONTACT</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <!--? END NAVBAR SECTION -->
+    <!-- ?START HERO SECTION -->
+    <main>
+        <div class="section-hero">
+            <div class="container grid grid-two--cols">
+                <div class="section-hero--content">
+                    <p class="hero-subheading">CareConnect - Your Healthcare & Maintenance Platform</p>
+                    <h1 class="hero-heading">
+                        UNLOCK YOUR POTENTIAL WITH TANYA EDUHUB
+                    </h1>
+                    <p class="hero-para">
+                        Book healthcare support, access trusted information, and manage wellness services — all in one
+                        simple platform.
+                    </p>
+                    <div class="hero-button">
+                        <a href="Final project.html" class="btn btn-white">Learn With Us</a>
+                    </div>
+                </div>
+                <div class="section-hero image">
+                    <figure>
+                        <img src="data:image/webp;base64,UklGRqAnAABXRUJQVlA4IJQnAACQkgCdASoSAbQAPp1Amkklo6IhLtQsULATiWNrbFdNJ3FWT/mGef2AoPeHX0/l0+9cgL+1+m3nmmngysHzA8I/Oh9I2x72fxfgX8UPWn/e9+vyy1Dva3oAwVumn4noKe5f3D0BprP2hqAeZPgZ/lP+X7BP8y/xPrHf7Xla/bv+F7DnTH9L1I3/Vr2OHxTLjnWW3vVaIeErwujjaktpFqpCiZMMp6MjGvgkOcjHSpBjTe6Ss4ydMHPN9hMnQBAlJlQ5A6KzqNdTkqQiisY9kWk0X49HUF50JSrgm6g3dfmr31tRiYk3k6T+eGc+j0rUz++7isg8pqhG1wX3qA5f/0UG//4DPkmHCrI4YC5XfN+EgtREkLndT3W6JnXs6WKneApOHO1UnfgTmb/Gp5VcvhUbwZj9JUQaVde0tLUxtp/Twa8AdV1Mnz8BN8LeV6WVR0xhIPNAV3GsBPoxnhywG58SQOLFljarkbagUvwsJvNTN56DUND+OyUWHqc0e/F8zkdkZB7P7CfSFu4Gn/o1BUt/SxcYuKFgIe7rZ2kRXCPjqeyMN8X4ogddap3VuVAheJWxu27gyW5OiElXubBpaoKh1xYEQzVYO76hqwmArgbe6LA07U7FDBh/dX/y1kge40Z5ku+Re7jBgrTMGAEqrLc7VH3vuEFnuYGznjWQS2YDUhuw9A39C8e3hKTQbviJ8vPhBJTEayBiEOEZi8ma+KcEuJLlG7nCQbLcqZ9mn4ZWEFcoEJ4O74t+8L8ERk5AsMcOfJgSX1385zr4FosQOgFj8tS+E7ELWebBz1FX0odVkd+CLVVQX3LJn+eF565m4Tc2ZVRUy5yX6ztOo7yyQz8wepcoda1Qqnk415dCOTgxhSG6OH3GrZ0RBGGfh36cip4P+o86nUN6xk2r9Mc97nfi03p5zmwN08ODR3Uf1SCTJDColnbj2N6aG87H60NDqdlz/cbCmtzAYluH/bhUCNXYdyU3LyKENm2ip/gFX00H5aKa9hcMvEtpF1DH8HeLmBIGZEAHgCDAjDzofanhjfWlGuzU+AoOAmKGC4r5xmAI1/ma5yj4s5J24gHdxriRCEuwSwAF04j2c1re3B7l9L7b4H8jfrpTDoUxDIJn/91a/VsOM8mYgnhykCGmGCUxS/DfE2Jn5BBWxyGQO2+c4LfdibUZz93vEN90jnm1fELWvXGOCTSJ9CWiDjWSS6PsiOv/yrpBJykZeIrVXExXQDbiePxoBS4B8/ABJGFJYxJlxWKRJ7kxQaoxohjhzA3VD/FA/c7eJzNPmcSXNB/PsPOrDkQIE8OLLvjKhqpuN75o/AnC/VgG80Fh6Y2ZNxxHduHsJz2/UuGb6GDMPLhjyWQ7trf3SHT5w9adqWsvai0/sau6YQQ+mr7GksKyJWFs0TcwDPWiVoNsk2qMSmh8LnQFlOnZlp2+sB3TbsyWpN1aPL5ZFebdWuF/8KULVESOw3wrY1rU98gLvap+VFOFtLQj/Ossei9uG6mxwKhRNwLjbRx7rmGi9Qawpt1/vdHgroYHb+O0TcE1k3hr6fkmm24EyZIGdQM0PBNuOlWBwAD+6PvWy1VsSeV6jO7kC6wm8c2P/pdzS7jkpf/nT3+zX+RV1Yih2ftx3ogAztrTrw7s6oohcA32d3eaWk3wygv/mShz+XEE5T7Gcb3okto5IZx6i9tA8Q5c3c04H3TpyekF2vyLGtxdrJflYPxLcCHkoIb/ofzKRrpL8J9Ujgwabr2NR8EEVvnYWVxBMTsoj73dIR/o2nxXVg1CjJNFTXv+6lvC+z43G9QSYnLHGB3cn61a9w3AP0M8HONOJe478YeuMRe23gljcVHxuuIbi36D5LLIcwYCzvIgC4KIoI7YVQ5wWLFLrCnm8KsjovDJI/NRNAiNhKCjokVbYN/u5wlpD131m86qgPEUXrsyvenUjFsqnqRQwbLc7mKlJ+ORDEzqHusIh5B8ea7jxW9pvAPxzOXxpA7SsViwsKjzUYKjlZmICNIqwy59fs8F5mgfUeg8B1nZ4+tOfw7WjOjwKVN12Sci10lEMLWkmfrnY0/Pgo2NZILp9R6Ckz0WbgVNGAOIqoPa+ZQTyIOK32NM0oQavkPqMkqzJWjvKeGIFg675F37FY0Px+8/TQrYehjITWsd6jibvorEelTVaf8/v4XlIPqh5gEdBRa2e/PVrheLSNhSeb8K7RewEFdDRbgA2YaIgYXYAwGcwdDv2VG8laE7OkWLI/t0LGRnQ8o/0G1erqngX5x8O5Px/5BpH1b4svp/p/uF7a0NgNkyzX3Kmx8wre+4L+0qkTEWgyRFNh78dJAfmwihQh5NgEvQVnHWPnCgyvZiL+eIHQD/TX6y+4VmEz4tjSEmMbSU5Ni/USPhgUFYlPR4uUhCun8zvPym3EG8koyJvJ5s0BG10I6fRKPY413BC1pBQPiaEfbf2mJoR2ZHVWvuV6r0qVX0ACeK5/3TDouLZg1kftjAZZybKb1EkZHb80xBkFQZEBomYcrZwW5JB7Fl43OH6jjtZpDRtE3dIIbOBZG5BrB7g6lUBGmqs1z5/927Z6LuKl3PNEo1Y1QTtPzoqGdSokfInzdwtYRDX6Vrhp8ZXm9TXB6yf3aPwzJ4iK8Di6Ddh8KSv/ZA6Kut8XV2+fTuXToXGNTtVBAGKLEtye+p1Kq9VvL23vAMyUdWyhbNm6NTM7QsL271vcwZu75aNvrAAiZnJg8eXoEAqfRnMSBW0WLYsMsd1WNOpi4AWL+cEAWgS7cDQFH8ar/3E/8Qi+1qWyqLguIuCzIdGRJQgmPQVPOjenixOw3e/fnjNHkH1y1TiBtllJNFHZGLGZXv+gxXZ3npWi8y5l2eNA6sQbtrWG0FnQD4dWvKSMQyfHzHkHH3Jcr9V2XPPy4T3pRN58zAg18e7BO2gvrL/ajx70TIgm+Ed5kW136ILS0+Eb23KzjNTnaDafS1sb6Wy3jM9V8dvy6CX7UwcQoiV3h4qmc23CykxB0Yt3HCsJwuFYRXSv6ccmCj73dzL3vXqetE3YkCDw55hqrLe3Zv2SLwDOVkUShLQp9/yLyOYzGiztWQfBVFi4xoGfY8pdFmN4La9jnW+BpkyhaUVRFtpaVNe5qz0QLvOZc0bQ0KxNnWw1aUVmkXwLPNidzXUvV0Ak/3nDi7yKQsUQXOOXlKHWq5QAEWps/pF8JOKf6KKuXHk1Sn/wRpc24iep4Vnkn49VDYrmmqqr6BzKIxs08ag3AzJzHs5yCo3osHI5sCMOfksrDDPNA+7G9melTeDHW7g3htgL6h4Bu4iFpNNyNu63gR4ijhEgR6IrktNf1g5R3dYXjYSKTu6SeMoVei+CZ5vbvTBYQNsm+K+3W0hpeI1iA/t0s8EBnciVl9qa5Jf2CkfKDfjd0OSF82vNNNjXDLkMT9TLUtOJYaxFeYGR1rAJN63O2wptPzuoAG4ic/aTISiEwGrwtOYDHXuFey42KO1zUIiSArp4JbJ2t9YPBcoRyOLxjAHzgxVpJJ2eImuZ2G54VuLYH+LyUbXq3OxaaVHkQbjfWIa0byjuJVYV8rqliMxmIX5Mw56Wkn6yVv54gM0yoT3KSubm1dV11K1hNSft2dtce5v0O3JqX1pVsT78OP8hsA9m6ZKNw/1nopHJjWL3qKsA+fcl6+nDnjdT6ExoDpyOrCy+NznZ9pCzs+UQr5K62N0jZh1EiNiQTlJ57FHEe225kMHdyrnkJbGQp6vc3vEqQ12sTDZ2yeUMx9qOcsewruywIISASsA/3nKX/pWyBTDCxOxTDPv1mZMtgi4A9CA1MdzM74T3aVc9iWnCTgSgAnAvpoVUm8J2jw8JXXbRIdb9jBX/UFYgUj6TvZ33o19BVhLiTIc6zK+ASYeEnjXWYDPO9P1tPKyLlcJMeZt6NHdHSLqq01aKz5GZ7+7AuFcdVCNODMzqZNtFhSmCshdq7BD6vIONadBd4MLpnlDRV4K0MxaRVj0yAAAzEMiCKtadfVbo5s+43/7AdPMebYKlKieCW5ijkpIX2dDCy4xXXUhZdSOfS+vw5q1kBXL7LO5jgmfyf8rjQ++gJx24E+Jud1KLVGO6Ki/EgE+9U6YYsLIUYs1DfajbWoZkU/lYffwqZPz3rgxDATzZaQGKSr5ExJ3bL2at/1ZvedK4qqe710YgqPj/LrXMCdMbn9p+cCLdgZuyN8zUbSBOWH0s5q01e/59jlyAP/dR3o/AHB7OEowsZbs9V2Fk8VpRhbP49QUgCJlGT/92g91qYqRCs5TQm2oqQ/MzkYHqHg6ZK76YxMH4/6avCS6Gq8ocoyUTSEGR0mpkE11mMRkzz/GdaPRRdF4VNoIIteZrRId4CygMXD+0Xq+HnM4CfiiXwviCia+UR5R5O+FMdhIN2mDcS9eguTAp4Vobkk2u9VmqHmiIOThok2c+p5VG/awrT3Z1HE286RnLt7Nt+yr3/e27KgXcafY3qRinhLhmHqHWGPzk07caoPMBBge/F563sd8qQ0bBDyLpd0Ma6K3BjQMFHqnhHNoU5wIiiGHZ+8obI4eeTX6FXQLd9kjWqPfYUGsBf4uWKm+x/Q4fNjevHxGeih+WviKoEYxUNUvTTer+R6e138q2Uy6H50WNocX6rZdtYxS7PNBPoxsRkirxl55EstkF+ULdw7/JYGldaFvuOuoK58qpKWJS7bgyxdKb5vjtict8ddyOZgbWrWtAvR1qxKss9WIU5EZE11ys2Zt4EmvMIbGAzIq68AvRh3ldq1MWK0pMKlEM1GuHdlCgBb6E07McoH18GWJT7uY+DoWwzv1btbFK80wyxBrysxu6Y+fJzqJnWJVeZBs56g0tew1qxy2k+7hx7cQqTaYC81RdeXvoXGvgceXbeBt0hlwVZmj5rVNcRkeEUTK0FrsUHoQMiyNBMKIs9R8cW9dxB4U1MPm1XeSOCXXYw7ycnyXT5v2RGN+sLWpIMasJQCdVgTA0Rcyph/L8TzRqSFJ9oSyvg4fra8Dptr51etkv46urREmOkWBJTJ8A+kfCxfaLiuIhHylCTyZZgRqU0ZoOLhEpWBKe/4eHyn0QDXqy63AgOSOOKsW7zc1yVoPZbpBveQnv8ZKEGEworAc/eDLCBbinOkbg8GUG9D++7i+dH0yyKnv3IbYdJDVeENR0GlI5BYAdKV7BLGb1ch1zBK/GaFJ3s1M3a1aSqIRLbXAc8Ydz68mvaszsSRVdSEAqGDCtuNWb6na8YuKTKjXzwRvcCe8Lh8kLbVPKS7lGpYXYleaNgvbv/3eWZMqfjQcfx3GmmQcjULNgGqGeOtrpfhI447sZdFZMyCMOgYZx8Kimui2UNIL2as3wQT2sxkysalNWUzxtQD5aBNQp6bdlmsJ1I+xgwpJgBnq9qJy4XmTGvg8Kr1gJvf6Md8hDhxsmtJJxiaPDGVE6i8Roy7JWYjWEx8WNEHcTJUVmYcBnMNyKSl+N9mnCbxxcC4oXOZBxFJTQzDbWJYo+Pwf4yMyBzkvWge0/G4Ff7WOQOZI8YWtJSHTLEdvfqfgzLdfduYzxVTiMFNtazBfzX2UBAjJm30NiYZjcbpknNEX/53czfhm70WMrdKPCZtjPcKaixYdRERzZFnMLEDB6he4Stg1b+M6uMBBOdea4dmSmS0ayp4v4vsPvGM41afQ8NUPBW8BTZK7v3dQJe/0N+OcFq6lFO1sUf86Hc0zuMrtZ914jtfAsmCg6UsXkI4vkXLIvil33ty0m2cPRowHjnNcQ9au71QYwDtczgb/QjIjQdmxoxvTInNiG6EYRU5uwkRJ5VX/S9M1Dn9hjugzfEs6QupnU695upRM6FX6OLqXsyCi6n5BgJMirdsLNm33unzegnYV+57rkyQYX+B1ukvhNhNYFO+ykWPMj+/dMo8Y7bnTPmnvHad8GTVPPxUSOXL5w84lJkPNyYC/yphEUtCg3rJ4Bu0jUnzbsaV23vfYi2fl1H3lBT4eNniThmjfdvz8Y8IqtRE/Ww0X//mjq7FX/szF4bmzH9XMQ8F1Oc+ZVgUnOH8A8M2OQtneg1FS2qZ7fDnSwZT5QwERolgONuCn//nC/Cxmm98xfLxtx7544LwD+lncSi0jYvJ14h0Aonu++uiEfQPQCX31xdyRwqTCgpE8kyARX6buTx/Fg9ZySxTN2WZJSBCTApNd0lNA0MX6AegjOr0BOBl48A5hR5Tswu4x0LtkmNdLMPOkstgwj+hLZFQzipJSXAl6NMynwHI9ZtSPUjk9Z6w1dXAJ9ISDTaFrSrvSPzUd2GbUD/Pd7hpY1rmMAclaOxoXybiNIDyLRiYlZK7LRsyJorQj2IpeSSTfR78jSnCSXQZO48FWOHiZl1xPBJFZ1UHN1LsEpljtpip1eGJQ/xpGPr7381e4NVEK9YEN+saPGdWZb6hO4T1eSvdG3ypQVMRGa8J2X3Tdx7YgG8bPXUdDq7ceDcQMlqRHtMisqPuZrQHesSbUM27cPnNgFYUfYI0VAGvH0cqWSl7RCUHpr84zx6vAdFHIEob6C8x/CETSmAk28yK1zNZeXHZr85GO/iMfaQv78sGA8+jcoiK1+2zcKzOK3mj15Sd2u/XLvl7EJ/tWNJKVpU0yRle19A3TPJAR5+FS/phcY54quJr3moGxtxI7VJ4VtrB1/vcWd+pWLIxEzN9Z3pwebLrdmCAZ7tOmu3XD7F7YBknIFPaK7cILJ9kEaLGtTFLyqXNsNoJtLKSsfLbeWIn6r/FAcdP/p2l3IhBRmqFppsbAl6Z1Y9a08T1J3NKCuqmTwKtvR/UeP3ZpF1Kgp7be7kowBoesasyR1Vp/mOGLOUKH9yYXYA2IrLh9TkSkffxTvImVrQt5VV8x3c+Xr/edqZKQorEsDAgy13xhm7tyFrqPXmN4jd559ixMpd+eSqpH4vLkb+a5DSrIxC0ppaZMTyXXt9v5iV6WpSDMDF23kTFQGioGnZQVdkYLNjIEZ5uuKcbRnJ1lWHM6EI9EUndvDWzneKhlAfXltIXnG1kxdE9TfFc+Ps0b1oLf0P6+FF16QTPDy7O68ozdOUZsf7zpk0vvIFI3WPWHDU9qS6WwuI0FGGnPbgn4lI7dJ5h/+fWRZUcr+CrHGNUUhvmoD7DjzzwusQ72Gzd6NgMKiT1/nXNU8bF4lOR5czFzC7eN3jtMXCTgobhb2LD1aOoki2TpfvSvebNs3dIcN1NhovyDCrULrt3zFor+0fkKElxU5SFIcut5u/aGxkrvfnlwNLf+MTT/pNExtDgRD7PRHFpMdR6/x2s5NBNeDHIZrK0m8BVcvZiN9MOkzy3fgXuC44YUFs0uaL9qFyOLb9cniNCOV66/DWeUXlZs7ltaInhEq4gvjHXakvU4omKCfYIP/rVZVmd7EFqGv3c+Yc9uchBE8TeIa7cvNTMyPdi5ZlaQD0f4kmNf9GzHknXt4xS5VHPUeYrt3s4Xpgj7iYNDNPyPxl+mv7+3D403eS9P10oJwUgoQYu9Fn4BgNBeHSaLx+dzyFWQJQrX1vD9TnbITQghvQ+yhn7SldZnt1yScECeaMpEatabN4XpSExPXStjVU5rfft+/oJEDz1iM3zUbH6k5Q+i++2g+6dzF8ZSByQUonTxvVIshx4BqW/JvaxpTQwAGyH/lJWKVQfvQ4KwaSS7+VCJu7VM0u8bAJZZ03Cn5NS85PNVnvruUE1oBkGK4bXzWJs1j91atIeEqN98LHsaNkNEqTY7JfzE2PFyp62dMn7V+Y2SuSj83NAND4IT3ksZdbjuVpvZYJjqT+MOqdTftvlzSASZTE7r6ihQBt+W9PCt4rJz21+pTbVzTxQrdLgZJnhoyplrsC763jmxEkxncIXTvnXD9PUAh0HQq8Nn1KsoNWzSOOmWEDZ8iMYKJdcU0BqtRK5O0C3oJPp+/waldMWIUVeh2kVyUL3vNi3fsqVQK2zbZCelmgZGOQ7u9i6hsVPs5FwIa438/J6nk/JyuF6Jxd50uGkyqlB1tSWU/YN9KXDPpglLwslVJYq1mORLc8WfsWzJoYK+ct5wKQQin5Sucn8kQRK4SC3FCFByY3hmMyX5OUMgQhmTaMl5DgW5+fVQ+QeBX6AeGRTmtLA+Y6j66HJzi8NxuPSLQm2uTWBuvIGBW7t+u1AQDnQTpEz4ovQjTryjEKLVaP7pMnGWwPejMA+R+CCCogyNQhtUWQZWdVxG0VXkRFalcy8sh2h2tEymzPcbpv2D7ko/6pGHMDhUXg/RGPEUo7J+j7AsiKplKQqATZSkCxL0UBSuq7azOMwBnNs56LTE5kibRziw80t0EwIa4e/UIIDb8zUuph6W3NqectVu08HkdU2qRzHkgiL9ZFWLQZI/H4E6viKMkr13P5UOnFpQ9lW8uwMd0aXEa1FD8nZe933k2HB//APm6YNvbackt1xg9EI9R0qH/dgJ3um3nincEeUFJgjcyDbgOpvC/esDm+MGLnqCn5CGQrtSL/QoydnuOhBr6ISlFFSXmWREucH80eqdPa1VMumo+WTF2lVUNKDQ9RnotEQYFFPaZau87h5Vugbxo2G7k/xtnPVYw7TLxmHtJZMwbkRTEvK1KVIgnAd9CsUuzOrk0xkv/bTrVGsQltBhoCJtFtt2bJB6d1AbwQqLk06ycPkurxVxSehDvEkcB8aY705VwLyrrcCNpJWkyaEHvgs+InAHEXCZUU9IsJOplKMqLO9CtWtHiOIIEOHRlgk8zzobSh5u3C1Qro2YKX22iGcQxb46/cAwNMeLvT7Wts7NV4oMNmuat2XwZa5vabEG4Ajb8lQHXb5xE4eOMONHC7guDzGC1HWIUEz+ZqUU1NjhBboVAMXW4zCChcipEN5oekPPzsahw4ZpSDJMQYzzcrphq/B9DuWXVWUZpLdgmIh4DvF//I4lRNkB85x77tTncMOUixCoepx9xyfpj2JHtUzmxxqkaLw9/5DdhJO26KWimJTA1GlUCd+Y0E/ms576HByOjhUmboMIDUX0jOsZM/8LQjh19jPTWCKQ56oCWLUmnyumdzzburd86oVY64t30mmK7aDyFqT7htsA8guTpvU6YzKzbJNMrUQSTFiCC90n0mbqp1s775SA+hJl9qKI0jCh9khAlTHcjj5/5MSVjXR3XhhQmmUtkQDHDOpOZliFZPLofc0emwJUpgz45voHjUCtIiOAIcLfY3J3H8yS1WwQPXKPzmEbsO0dqOgcAoRvKe2Q07g5vP/FASg2u2NxVdm8HIhfPNY9Nw0aA+3GxhjvB4ylPqkj2pUQHLrnq2tbxPqXscBJBWGhb1bLeGCYZKBWSo/Zh1mJ5Wf/IOeB3qDN7MGGj9ya5hS1kCzTPgfa2flDnEoDIoM6KSOZI+/BcqAWgJoFNZVVtv0rUgXXqbrPvBlD/ebXXpkNakh5wbuHA4h+fWH9yniB6aIOiQkJzDSOl/9/uBVsLcptwelED68HL7Vni8f6ZI3SzMAimBISrmbDEduzxDEL7o3O0VO1JlEiIzQIracOmz7RvKougHfqPwzQ8s+Uy3Gyuus8CQ658y2ytnRjKNSYbeOkJ34OxONdmeMqo0Qln8BbVn+Va8u/1GTabyaZQjDqv0lQ2jQp8X5nvB1EsUlFZ/+EwFvJ3aT2bznt+MdZMTdN+HPZxLeFztazkh1PNIlAe7geSrL6VJe89ECcVRZSXKbk+cZRRjn3czL0ppyQpeU3Z4j25Sa6CaCJZsZGBEuIv9qoS/PFPbhzBKyACdr/ovWXFbP7TmLx+JneEHYEMeQwZuefGnAxVh6l2H7bdCNt24d5hSg9ATWUeUyo2/70YmwJDs8kYhvOnNPUd6Bwh1HxCXb7tg9NlS7GNHBDKG22FmFQDbjpbnhx3K/rYjUnUH+R7sfeYSg+OHP/BSPZNZaDRv2EpA/Z0P2F4IE7VMpYskhIraZKEJkVTNdpjDJRr+mWxSr6wIn6E/TCbaA2Y5m/ICTRQbIctNkIARnhm35TeahDu6A7A/HzJR41QYQPnML05ucjoTT94XExVGOudQSkMnEuDTWqnSdkM+boBN2nvWVbmWQSUMvkvFhbmmnq8papUAsWQ2vJ1uyiPjC1ue8BE+oxiDquZjkUZKShJdbxvLA+5kK/iI53RkDQy/ERRsbB35eTDuXNsWyKp7mg+o0aTvEh6yUgQfvAUoWhgP91VT5rKIByscJhueKf/Lz9PtOTRtwfmO5EZxQ8HCFfXyLwOiIqqFybjvkV4EU/qYonlnA1MpWFnFk/+KVNefI0ZD/rxfs+Ke2T968It/6yu3DozG3f4YgB6sS3Vj9iPi87/77W0cp36BxP6f4SB9zFb+FG+LCehXTCq+61m4pIUdxlRt2kmCz8RbL7kepl4Z0QVBIlTUIdoz6Op9X8PJkWxB/ax9cB3B68n2OynJSYZIs4Shm/GtngPJwmQCbNHZeStqXfPIjwW5VcsQHFOenbGrg0/4nt/YSCj/o9VtvcyAZI2BTfpcNRhbIPMFBOjomSUPdEDs//C7NdmPFvOYJyoN5yaonsDvZtzFczr1dbhnNz/6MhO/rDXQCwjO6FE7o80KkVIl82KdHpKGmsGrT0xV8X/ryoDobkrEzO3fGstvlQ/cZXwI0C1nCjVHMERPI9daoccgDwzY8pJhp1nS3gnNZyQdmqwSY0Hvq2uFFLwA0ld4ARM5nmoUN8yZo4NQU8Ns3bd0VYsYRuDE9OF6Thfs2iABMin6hAs3S8CD4yFe5sfjjQgvxwy8aqrwJEj24K4qkYn3SOb5g/I9BjJqImkpwncYlLnbxgVV0cZamBfUH6dq4No7wNb0a3CjlrM6sTG1oQNIIHMYmNUUhSIOEHmj00oC5HWKe1rtCPWtqPjj9XtBk1LCa6BBoe3lPlvkYdTExymOymhPolop4dxdZoc3CT9U7dcJLhJIl757pTMPUrmKMPHkjFwdWMG/UFrfRQkmYkxfWJ37hO+se/O3sG2U0PVryGdSll2F+tBSTZHiVe2MKZK3C5KkHjcdZPIHRWUWKjvdLTJsCl8HYLcOP6S/ze58Sbn6bv6zdYfJETsO0WYaXgVOOlj3sT6SVJCZLT8ccIhyZlvpGgSJQ0eZRYUdybXRPH/tC/o+ueTYAZqTj0XEhVTUdXEDX60PS1pCrOiYgucnocX5Yhgba3M2j+xAm1cubumWHuRWtw+RSWqGFkZhE1J7sRzEWBep7sDRs6gNVzYDjVXod4kbQPMY52nLFZlO8G9xf0iScYWwXm49jArN3L+4VoKqW3y+Jc1/t7+7PPVj1EdLl/TcNHh/+6X6EjeJg+kMZlmMu6UmKB4zlJ7OH4IFqReb0E07W3YkR0DRcEXOcMjP9pF4jgF7VWzAMN6UzAG6CSMc+1M5EAkTCh5kGharBl4CBTVEKXX2QoU9bgehGWvs3diD3IrIB9/+3Y1Ugdtf59cEzjWZSgh0C/qoeki2A2pLLJiaNsDqiLtPVFUxvS5yK3ml+ez0NxQf4Fkz3FYWS4fll3lcfFoTGLzpQvNrdHAIav/ySvB3YUiFpcLLDpZosy3OpuCz1LoFdFl0q6m7SrDqkVKaIwhgsbDLLl27XVvgbbYfgnBrxx4M8DhnWt3hDdE/PjXLhXeU8BbWJLH/uUHa803+kp2rZe3QT/KGa1WSbLpdICXzIsXhLM2Bdg70AZR4Oo3Jofwa5+1SmI42NDVfUtZ8Yoj+3D+FFvi0D8S2h8wwQMa1cbuSLpj5RZoMt9ga0acKVAyxVFYJ/h+XN+kA0n4P95bGSxXp+1+UYHLkpXfTTuTV55sY3/SzTL2cLMVMCzYBpwD7eAS31q54Q1r6mgvUv661oRw4JIofmBBexueyhMuUolgBPuOvDEeidYla8MpyYNujmFzvmObQqqrApguYRYeyC1Ah+nVglrpW/hSHYEpaY4lvk07IRwnZFC5ZOWw0ABjUVI0GWTmhhMHQDxlxy4nyy4VvUEHCYvCpTYlbAGYD3YQj42VEq7urX4LA0Mq2amUhpZfgCwortXZY6/+V9ZiOPs+ZRcg0uiULSedpqzLKZuHSmi0dVEkxGBVxeDjDt8vli3CPiqCj43TzgINsj0Yg+L1rd7PYbzwBtqrtXFQ0MOVQizf4Dx1tJR5TslIuXyDjnHZqN7ENpbryi2UKzeFKstkwu3uGZQWUyjF2IH3jngOlC44pL6ejFuzw76lEjfmYEBhmSNswyJwzQmzZHEOGg/cTASPWDzmO5vP8fngXVlewvprN0DfFw9LSZc3UbwzMwKbfD+Bfj1NUQCL4V8Nl9XWGzAyFC6pxInscZxBzc9ZXA6kkSo1rxUzP18uiX1K+hVZslJO+DEAiN3SCmtpIUIlbx+GaoBpVZscMMfRqSsEbcuICU3MxXvaxciCiF7jNLKxCga9e30vXtqTLc5GU3/yNFuNe6AUFUCVYsJMSqqaaQsNC16NYlZ1URGojXwTi93VGgDbMwscM74xwZlMCs9MqYkTD2cqKf3vlSlydlnElC7vb5l80tzVqdYiripWVvbIeF9JijaX6bVVLY01L4k/0l8xoAsgCfu7Z5rDRSM3h4V4gDXV/KypELbFc6bI5H3QJp93D+F7apI/+PHu9owfxoExqFGs/JiOV6m7M9XjOVrLkgRn2PlnsnGR+qHHSbSQ5uqKyVikgXWUeYx4UXtBixoB5N4kiRrKPBLNAlurGLSrEzAnksxZDBNBLOAURGwoEORM3Sd7gk0mafAUMzhbp61Bl1Q5peAWIGH/cEvhfqJRITogCSRIhOuorBhfyaujCnQIscdaoOrUSR56eU1z4hcGNy/SeKp8AKbLBTmrdP7iy188PC4Oczi+8LgHjcHOlQSBmjVtB+flq33cCKuZw9p+PpZwIeCiy4Kj9wVL2R47uOZ4tano6SQ934Gqf2ldOq788KRtJA9xYuuRKGEcGUcwpsyiec+Qk1bbQizhdo9TfXD/SOw2ukmuDX660+iUcflD81lpNOI0wUusmXpLmqZGmrG7F+GjWmViq+C/ddO8GI+UBeLaqoTyuT3wGHrIOCeVXK0ocUj9s1b3lwDS0cdNt0vMGLcRuV1OLm5JiA3lFzw9yaFnuEdAEQuyLdI4I7LQUE3EYBrP1iVZA1mRXXA2XG9Rd+ga4W5rT7+VIvlegKZ7ue2r8UVmB6m1IdLEbmDYxFK9ZIyzeM+S34/EIWxi6wr9CpqoIr8Vc4/FWsZ1tkpVJ1ZdD+0JkGdb6mgj5GOW7rYCqOsxrOIKLrUQInnnD5VaTvIeAF6Td3vbUW1dD9cTRhEj//CaKar0p6Qe2fFmHkguuEmFvbr/VT8GoAFBj7gGKSm9BQSdCNbwZisqB/5nq//+cGofSL7n+2fwGABMDq13z/xOMq3r5vnh570yIZ3OETB3ErF9VrLkdiJdj9YtF4UdDlsG26Vs9+Ob3ztEKQBelL1yT0YgXrIOQ8E7Yjil7a2rDoXRn/PPRf4V2h2tkGBmqVIIOODxJKg+FcJG9QsvI848fABRMUp2ILH/03Y2e7Cs4VEgt1Ux6GTvyTW3FnHqIxOT9CUTAwd5gA"
+                            alt="natures image" />
+                    </figure>
+                </div>
+            </div>
+        </div>
+        <div class="custom-shape-divider-bottom-1768920298">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"
+                preserveAspectRatio="none">
+                <path
+                    d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z"
+                    opacity=".25" class="shape-fill"></path>
+                <path
+                    d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z"
+                    opacity=".5" class="shape-fill"></path>
+                <path
+                    d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z"
+                    class="shape-fill"></path>
+            </svg>
+        </div>
+    </main>
+    <!--? END HERO SECTION -->
+    <!-- ?ABOUT SECTION STARTS -->
+    <div class="section-about">
+        <div class="container">
+            <h2 class="section-common-heading">About CareConnect</h2>
+            <p class="section-common-subheading">
+                Guiding your learning journey through research,design and development
+                excellence.
+            </p>
+        </div>
+        <div class="container grid grid-three--cols">
+            <div class="about-div">
+                <div class="icon">
+                    <img src="https://th.bing.com/th/id/OIP.aPe5sjPgMzFaNpG3SBQOiwHaE8?w=291&h=194&c=7&r=0&o=7&pid=1.7&rm=3"
+                        alt="cute butterfly" />
+                </div>
+                <h2 class="section-common--title"></h2>
+                <p>
+                    CareConnect was built to make healthcare access and routine wellness management easier, faster, and
+                    more reliable. Many
+                    people struggle to find trustworthy information, book services, and keep track of their health needs
+                    in one place. Our
+                    platform brings everything together into one simple experience.
+                </p>
+            </div>
+
+
+            <div class="about-div">
+                <div class="icon">
+                    <img src="https://th.bing.com/th/id/OIP.66OnCDk43IMWhSgeehGjuwHaHa?w=182&h=182&c=7&r=0&o=7&pid=1.7&rm=3"
+                        alt="cute butterfly" />
+                </div>
+                <h2 class="section-common--title"></h2>
+                <p>
+                    We focus on helping individuals and families manage everyday healthcare needs — from discovering
+                    services and learning
+                    healthy habits to scheduling support and staying organized. Our goal is to reduce confusion and make
+                    healthcare more
+                    approachable for everyone.
+                </p>
+            </div>
+            <div class="about-div">
+                <div class="icon">
+                    <img src="https://th.bing.com/th/id/OIP.U2eETNAjnX57bIjmQmnthgHaE8?w=272&h=182&c=7&r=0&o=7&pid=1.7&rm=3"
+                        alt="cute butterfly" />
+                </div>
+                <h2 class="section-common--title"></h2>
+                <p>
+                    Our content follows general public health education standards inspired by organizations like World
+                    Health Organization
+                    and patient education best practices from institutions such as Mayo Clinic. We provide guidance and
+                    information — not
+                    medical diagnosis or treatment.
+                </p>
+            </div>
+        </div>
+        </section>
+        <!-- ?ABOUT SECTION ENDS -->
+        <!--? COURSES SECTION STARTS -->
+        <section class="section-courses">
+            <div class="container">
+                <h2 class="section-common-heading">Explore our COURSES</h2>
+                <p class="section-common-subheading">
+                    Discover a variety of courses across different categories.
+                </p>
+            </div>
+            <div class="container grid grid-four--cols">
+                <div class="course-div">
+                    <div class="icon">
+                        <i class="fa-solid fa-stethoscope"></i>
+                    </div>
+                    <h2 class="section-common--title"> HEALTHCARE SERVICE BOOKING</h2>
+                    <p>
+                        Find and book healthcare-related services from verified providers:
+                        1.Appointment scheduling
+                        2.Service tracking
+                        3.Provider profiles
+                        4.Reminders & follow-ups
+                    </p>
+                </div>
+
+
+                <div class="course-div">
+                    <div class="icon">
+                        <i class="fa-solid fa-mask-face"></i>
+                    </div>
+                    <h2 class="section-common--title">HEALTH MAINTENANCE MANAGEMENT</h2>
+                    <p>
+                        Keep track of routine health and wellness tasks:
+                        1. Checkup reminders
+                        2.Wellness schedules
+                        3.Personal health notes
+                        4.Family profiles
+                    </p>
+                </div>
+
+                <div class="course-div">
+                    <div class="icon">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </div>
+                    <h2 class="section-common--title">HEALTH INFORMATION HUB</h2>
+                    <p>
+                        Access easy-to-understand health and wellness content:
+                        1. Preventive care tips
+                        2. Lifestyle guidance
+                        3. Nutrition & fitness basics
+                        4. Elder care & family wellness
+                    </p>
+                </div>
+
+
+                <div class="course-div">
+                    <div class="icon">
+                        <i class="fa-solid fa-person"></i>
+                    </div>
+                    <h2 class="section-common--title">ELDER CARE SUPPORT</h2>
+                    <p>
+                        Support tools for families managing elderly care needs:
+                        1. Routine care planning
+                        2. Service coordination
+                        3. Reminders for visits & checkups
+                    </p>
+                </div>
+
+                <div class="course-div">
+                    <div class="icon">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <h2 class="section-common--title">SAFETY AND PRIVACY</h2>
+                    <p>
+                        We prioritize user safety with:
+                        1.Secure accounts
+                        2.Data protection
+                        3.Verified service providers
+                        4.Community guidelines.
+                    </p>
+                </div>
+
+                <div class="course-div">
+                    <div class="icon">
+                        <i class="fa-solid fa-truck"></i>
+                    </div>
+                    <h2 class="section-common--title">EMERGENCY SUPPORT AND GUIDE</h2>
+                    <p>
+                        Quick access to reliable information on what to do during common health emergencies and how to
+                        find nearby help.
+                    </p>
+                </div>
+
+                <div class="course-div">
+                    <div class="icon">
+                        <i class="fa-solid fa-laptop-medical"></i>
+                    </div>
+                    <h2 class="section-common--title">HEALTH RECORD AND REPORT ORGANIZER</h2>
+                    <p>
+                        A simple way to keep all your health documents in one secure place.
+                        1.Upload and store medical reports
+                        2.Track appointments and service history
+                        3.Family health profiles
+                        4.Secure access to your records anytime
+                    </p>
+                </div>
+            </div>
+        </section>
+        <!--? COURSES SECTION ENDS -->
+        <!-- ?WHY CHOOSE SECTION  STARTS-->
+        <section class="section-why--choose">
+            <div class="container">
+                <h2 class="section-common-heading">HEALTH & WELLNESS BLOG</h2>
+                <p class="section-common-subheading">
+                    Stay informed. Stay healthy.
+                    Explore simple, reliable articles to help you manage everyday health and wellness.
+                </p>
+            </div>
+            <div class="container grid grid-three--cols">
+                <div class="choose-left--div text-align--right">
+
+                    <div class="why-choose--div">
+                        <p class="common-text--highlight">1</p>
+                        <h3 class="section-common--title">Wellness & Mental Health</h3>
+                        <p>LWellness and mental health focus on how we think, feel, and cope with daily life. Good
+                            mental wellbeing helps you manage
+                            stress, build healthy relationships, and stay productive. Mental health is just as important
+                            as physical health and
+                            deserves regular care and attention.</p>
+                    </div>
+
+                    <div class="why-choose--div">
+                        <p class="common-text--highlight">2</p>
+                        <h3 class="section-common--title">Nutrition & Healthy Habits</h3>
+                        <p>Nutrition plays a huge role in energy levels, immunity, focus, and overall health. Healthy
+                            eating is not about strict
+                            diets — it's about balance, consistency, and making better choices most of the time. </p>
+                    </div>
+
+                    <div class="why-choose--div">
+                        <p class="common-text--highlight">3</p>
+                        <h3 class="section-common--title">Lifestyle & Fitness</h3>
+                        <p>Lifestyle and fitness focus on how daily habits shape long-term health. Fitness isn't only
+                            about workouts — it's about
+                            staying active, sleeping well, and maintaining balance in daily routines. </p>
+                    </div>
+
+                </div>
+                <!-- CENTER PART OF IMAGE -->
+                <div class="choose-center--div">
+                    <figure>
+                        <img src="https://th.bing.com/th/id/OIP.8boCaWX9McUobe96bxcxGwHaHp?w=170&h=180&c=7&r=0&o=7&pid=1.7&rm=3"
+                            alt="smartphone icon">
+                    </figure>
+                </div>
+
+                <!-- RIGHT SIDE OF THE CONTENT -->
+                <div class="choose-right--div text-align--left">
+
+                    <div class="why-choose--div">
+                        <p class="common-text--highlight">4</p>
+                        <h3 class="section-common--title">Elder Care</h3>
+                        <p>Elder care focuses on supporting the physical, emotional, and daily living needs of older
+                            adults. It includes organizing
+                            care routines, providing emotional support, and helping families manage responsibilities.
+                        </p>
+                    </div>
+
+                    <div class="why-choose--div">
+                        <p class="common-text--highlight">5</p>
+                        <h3 class="section-common--title">Healthcare Access & Tips</h3>
+                        <p>Healthcare access means knowing how and when to use healthcare services efficiently. It
+                            focuses on navigating services, booking appointments, and making informed choices.
+
+                            Public health education standards promoted by organizations like World Health Organization
+                            encourage better access to care and health literacy for everyone.</p>
+                    </div>
+
+                    <div class="why-choose--div">
+                        <p class="common-text--highlight">6</p>
+                        <h3 class="section-common--title">Sleep & Daily Routine</h3>
+                        <p>Sleep and daily routines are the foundation of good health. Quality sleep helps your body
+                            recover, improves focus,
+                            supports emotional balance, and boosts daily energy. A healthy routine also helps you stay
+                            consistent with nutrition,
+                            movement, and self-care.
+                            Health education approaches used by institutions like Mayo Clinic emphasize that consistent
+                            sleep schedules and daily
+                            routines play a major role in overall wellbeing.</p>
+                    </div>
+                </div>
+        </section>
+        <!--? WHY CHOOSE SECTION ENDS -->
+        <!-- ?content home section starts -->
+        <div class="section-contact--homepage" id="section-contact--homepage">
+            <div class="container grid grid-two--cols">
+                <div class="contact-content">
+                    <h2 class="content-tittle">Have a question, feedback, or need help using our platform? Reach out to
+                        us — we'd love to hear from you.</h2>
+                    <p>Whether you're reporting an issue, suggesting a feature, or just want to learn more about our
+                        healthcare and maintenance
+                        services, our team is here to support you.</p>
+                    <div class="btn">
+                        <a href="contact.html">start now <i class="fa-solid fa-arrow-circle-right"></i></a>
+                    </div>
+                </div>
+                <div class="contact-image">
+                    <img src="https://th.bing.com/th/id/OIP.mzsqpxfpxtNLRI9Nv85HAgHaHa?w=213&h=213&c=7&r=0&o=7&pid=1.7&rm=3"
+                        alt="contact image">
+                </div>
+            </div>
+        </div>
+        <!--? content home section ends -->
+        <!--?/ HTML FOOTER SECTION STARTS -->
+        <footer>
+            <div class="container grid grid-four--cols">
+                <div class="footer-1--div">
+                    <div class="logo-brand">
+                        <a href="Final project.html" class="footer-subheading">CareConnect - Your Healthcare &
+                            Maintenance Platform</a>
+                    </div>
+                    <p>Let's revolutionize the way you study with CareConnect - Your Healthcare & Maintenance Platform
+                    </p>
+
+                    <div class="social-footer--icon">
+                        <a href="https://discord.gg/fDuFEfyyH" target="_blank">
+                            <i class="fa-brands fa-discord"></i>
+                        </a>
+                        <a href="https://www.youtube.com/watch?v=xAsWteYn1no/" target="_blank">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="https://wwww.instagram.com/thapatechnical/" target="_blank">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!--?? HTML FOOTER SECTION ENDS -->
+</body>
+
+
+</html>

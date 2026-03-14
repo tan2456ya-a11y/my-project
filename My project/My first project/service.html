@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bungee+Spice&family=Delius&family=Pacifico&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+        integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Elderly Nursing & Healthcare Assistance Platform</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 62.5%;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: "Pacifico", cursive;
+        }
+
+        p,
+        li,
+        a {
+            font-family: "Meie Script", cursive;
+            font-size: 1.8rem;
+            letter-spacing: 0.1rem;
+            font-weight: 400;
+            color: var(--para-color);
+            line-height: 1.5;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        li {
+            list-style: none;
+        }
+
+        /* theme */
+        :root {
+            --main-color: #0062ff;
+            --para-color: #504e4d;
+            --supporting-color: #ebfef3;
+            --font-color: #424242;
+            --bg-color: #f7fcff;
+            --heading-color: #000a19;
+            --h-color: #0a043c;
+            --white-color: #ffffff;
+            --btn-hover-bg-color: #003b99;
+            --btn-box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+            --footer-bg-color: #040d12;
+        }
+
+        /* layout */
+        .container {
+            max-width: 142rem;
+            margin: 0 auto;
+            padding: 9.6rem 2.4rem;
+        }
+
+        .section-about .container:first-child,
+        .section-blogs .container:first-child,
+        .section-courses .container:first-child,
+        .section-contact--homepage .container:first-child,
+        .section-why--choose .container:first-child {
+            padding: 6.4rem 0 2.4rem 0;
+        }
+
+        .grid {
+            display: grid;
+        }
+
+        .grid-two--cols {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .grid-three--cols {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .grid-four--cols {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        /* module/reusable */
+        .section-common-heading {
+            font-size: 3.2rem;
+            font-weight: 700;
+            text-transform: capitalize;
+        }
+
+        .section-common-subheading {
+            color: #000a19;
+        }
+
+        .section-common--title {
+            font-size: 2rem;
+            margin: 2.4rem 0 1.2rem 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1.2rem 3.2rem;
+            background-color: var(--main-color);
+            color: var(--white-color);
+            border-radius: 0.6rem;
+        }
+
+        .fa-solid {
+            padding: 2.4rem;
+            background-color: var(--supporting-color);
+            font-size: 2.4rem;
+            border-radius: 50%;
+            color: var(--h-color);
+        }
+
+        /* states */
+        .btn:hover {
+            background-color: var(--btn-hover-bg-color);
+            cursor: pointer;
+            box-shadow: var(--btn-box-shadow);
+        }
+
+        /***** navbar-section *****/
+        .section-navbar {
+            width: 100%;
+            box-shadow:
+                rgba(0, 0, 0, 0.05) 0px 6px 24px 0px,
+                rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+        }
+
+        .section-navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.8rem 0;
+        }
+
+        .section-navbar .navbar ul {
+            display: flex;
+            gap: 3.2rem;
+
+            & li a {
+                color: var(--heading-color);
+                text-transform: uppercase;
+                font-weight: 600;
+                font-size: 1.6rem;
+                display: inline-block;
+                position: relative;
+
+                &::after {
+                    content: "";
+                    position: absolute;
+                    bottom: -0.3rem;
+                    left: 0;
+                    width: 0%;
+                    border-bottom: 0.2rem solid #0062ff;
+                    transition: all 0.3s linear;
+                }
+            }
+
+            & li a:hover:after {
+                width: 100%;
+            }
+
+            /* font-size: 34px; */
+        }
+
+        /* END NAVBAR SECTION */
+        /* COURSE SECTION STARTS */
+
+        .section-courses {
+            background-color: var(--bg-color);
+        }
+
+        .section-courses .grid {
+            gap: 3.2rem;
+        }
+
+        .section-courses .course-div {
+            padding: 3.2rem;
+        }
+
+        .section-courses .course-div:hover {
+            box-shadow: var(--btn-box-shadow);
+        }
+
+        .course-div:nth-child(2) .icon .fa-solid {
+            color: #68bf9b;
+            background-color: #e7f6ef;
+        }
+
+        .course-div:nth-child(3) .icon .fa-solid {
+            color: #ff8b52;
+            background-color: #fbebe8;
+            ;
+        }
+
+        .course-div:nth-child(4) .icon .fa-solid {
+            color: #183d3d;
+            background-color: #ccf7f7;
+        }
+
+        .course-div:nth-child(5) .icon .fa-solid {
+            color: #d988b9;
+            background-color: rgb(247, 223, 238);
+        }
+
+        .course-div:nth-child(6) .icon .fa-solid {
+            color: #ff9b50;
+            background-color: #f6dfec;
+        }
+
+        .course-div:nth-child(7) .icon .fa-solid {
+            color: #1450a3;
+            background-color: #dce9fa;
+        }
+
+        /* COURSE SECTION ENDS */
+        /* CONTACT SECTION STARTS */
+        .section-contact--homepage {
+            width: 60%;
+            min-height: 30rem;
+            margin: 0 auto;
+            box-shadow: rgba(60, 64, 67, 0.3)0px 1px 2px 0px,
+                rgba(60, 64, 67, 0.15)0px 2px 6px 2px;
+            border-radius: .2rem;
+            padding: 0 3.2rem;
+            position: relative;
+            bottom: -15rem;
+            z-index: 1;
+            background-color: var(--white-color);
+
+
+            & .grid {
+                align-items: center;
+                gap: 6.4rem;
+            }
+        }
+
+        .content-tittle {
+            font-size: 3.8rem;
+            line-height: 1.2;
+        }
+
+        .contact-content p {
+            margin: 1.2rem 0 2.4rem 0;
+        }
+
+        .section-contact--homepage a {
+            color: var(--white-color);
+            text-transform: capitalize;
+        }
+
+        .section-contact--homepage .fa-solid {
+            padding: 0;
+            color: var(--white-color);
+            background-color: var(--main-color);
+        }
+
+        .section-contact--homepage img {
+            width: 50%;
+            height: auto;
+
+        }
+
+        /*** contact section ends***/
+        /* section footer starts */
+        footer {
+            background-color: var(--footer-bg-color);
+            padding-top: 15rem;
+        }
+
+        footer * {
+            color: var(--white-color);
+        }
+
+        footer .grid {
+            text-align: right;
+        }
+
+        .footer-subheading {
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+
+        .footer-1--div p {
+            margin: 1rem 0 3.2rem 0;
+        }
+
+        .footer-1--div {
+            text-align: left;
+
+            & .social-footer--icon {
+                display: flex;
+                gap: 2.4rem;
+
+                & .fa-brands {
+                    width: 5rem;
+                    aspect-ratio: 1;
+                    background-color: var(--supporting-color);
+                    color: var(--btn-hover-bg-color);
+                    border-radius: 50%;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    transition: all 0.3s linear;
+
+                    &:hover {
+                        color: var(--supporting-color);
+                        background-color: var(--btn-hover-bg-color);
+                        rotate: 360deg;
+                    }
+                }
+            }
+        }
+
+        /* section footer ends */
+        /* SCROLLBAR SECTION STARTS HERE */
+        /* WIDTH */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        /* TRACK */
+        ::-webkit-scrollbar-track {
+            background-color: var(--supporting-color);
+        }
+
+        /* HANDLE */
+        ::-webkit-scrollbar-thumb {
+            background-color: var(--main-color);
+            border-radius: 50px;
+        }
+
+        /* HANDLE ON HOVER */
+        ::-webkit-scrollbar-thumb:hover {
+            background-color: var(--heading-color);
+        }
+
+        /* SCROLLBAR SECTION ENDS HERE */
+    </style>
+</head>
+
+<body>
+    <!-- ?start navbar section -->
+    <header class="section-navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <a href="Final project.html">
+                    <img src="https://th.bing.com/th/id/OIP.AKBheTHw8kOtgSWp5HpTEAHaHP?w=198&h=194&c=7&r=0&o=7&pid=1.7&rm=3"
+                        alt="cute dogs" width="20%" height="auto" />
+                </a>
+            </div>
+            <nav class="navbar">
+                <ul>
+                    <li class="nav-item"><a class="nav-link" href="index.html">HOME</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html"> ABOUT</a></li>
+                    <li class="nav-item"><a class="nav-link" href="service.html">SERVICE</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">BLOGS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">CONTACT</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <!--? END NAVBAR SECTION -->
+    <!--? COURSES SECTION STARTS -->
+    <section class="section-courses">
+        <div class="container">
+            <h2 class="section-common-heading">Explore our COURSES</h2>
+            <p class="section-common-subheading">
+                Discover a variety of courses across different categories.
+            </p>
+        </div>
+        <div class="container grid grid-four--cols">
+            <div class="course-div">
+                <div class="icon">
+                    <i class="fa-solid fa-stethoscope"></i>
+                </div>
+                <h2 class="section-common--title"> HEALTHCARE SERVICE BOOKING</h2>
+                <p>
+                    Find and book healthcare-related services from verified providers:
+                    1.Appointment scheduling
+                    2.Service tracking
+                    3.Provider profiles
+                    4.Reminders & follow-ups
+                </p>
+            </div>
+
+
+            <div class="course-div">
+                <div class="icon">
+                    <i class="fa-solid fa-mask-face"></i>
+                </div>
+                <h2 class="section-common--title">HEALTH MAINTENANCE MANAGEMENT</h2>
+                <p>
+                    Keep track of routine health and wellness tasks:
+                    1. Checkup reminders
+                    2.Wellness schedules
+                    3.Personal health notes
+                    4.Family profiles
+                </p>
+            </div>
+
+            <div class="course-div">
+                <div class="icon">
+                    <i class="fa-solid fa-circle-info"></i>
+                </div>
+                <h2 class="section-common--title">HEALTH INFORMATION HUB</h2>
+                <p>
+                    Access easy-to-understand health and wellness content:
+                    1. Preventive care tips
+                    2. Lifestyle guidance
+                    3. Nutrition & fitness basics
+                    4. Elder care & family wellness
+                </p>
+            </div>
+
+
+            <div class="course-div">
+                <div class="icon">
+                    <i class="fa-solid fa-person"></i>
+                </div>
+                <h2 class="section-common--title">ELDER CARE SUPPORT</h2>
+                <p>
+                    Support tools for families managing elderly care needs:
+                    1. Routine care planning
+                    2. Service coordination
+                    3. Reminders for visits & checkups
+                </p>
+            </div>
+
+            <div class="course-div">
+                <div class="icon">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <h2 class="section-common--title">SAFETY AND PRIVACY</h2>
+                <p>
+                    We prioritize user safety with:
+                    1.Secure accounts
+                    2.Data protection
+                    3.Verified service providers
+                    4.Community guidelines.
+                </p>
+            </div>
+
+            <div class="course-div">
+                <div class="icon">
+                    <i class="fa-solid fa-truck"></i>
+                </div>
+                <h2 class="section-common--title">EMERGENCY SUPPORT AND GUIDE</h2>
+                <p>
+                    Quick access to reliable information on what to do during common health emergencies and how to
+                    find nearby help.
+                </p>
+            </div>
+
+            <div class="course-div">
+                <div class="icon">
+                    <i class="fa-solid fa-laptop-medical"></i>
+                </div>
+                <h2 class="section-common--title">HEALTH RECORD AND REPORT ORGANIZER</h2>
+                <p>
+                    A simple way to keep all your health documents in one secure place.
+                    1.Upload and store medical reports
+                    2.Track appointments and service history
+                    3.Family health profiles
+                    4.Secure access to your records anytime
+                </p>
+            </div>
+        </div>
+    </section>
+    <!--? COURSES SECTION ENDS -->
+    <!-- ?content home section starts -->
+    <div class="section-contact--homepage" id="section-contact--homepage">
+        <div class="container grid grid-two--cols">
+            <div class="contact-content">
+                <h2 class="content-tittle">Have a question, feedback, or need help using our platform? Reach out to
+                    us — we'd love to hear from you.</h2>
+                <p>Whether you're reporting an issue, suggesting a feature, or just want to learn more about our
+                    healthcare and maintenance
+                    services, our team is here to support you.</p>
+                <div class="btn">
+                    <a href="contact.html">start now <i class="fa-solid fa-arrow-circle-right"></i></a>
+                </div>
+            </div>
+            <div class="contact-image">
+                <img src="https://th.bing.com/th/id/OIP.mzsqpxfpxtNLRI9Nv85HAgHaHa?w=213&h=213&c=7&r=0&o=7&pid=1.7&rm=3"
+                    alt="contact image">
+            </div>
+        </div>
+    </div>
+    <!--? content home section ends -->
+
+    <!--?/ HTML FOOTER SECTION STARTS -->
+    <footer>
+        <div class="container grid grid-four--cols">
+            <div class="footer-1--div">
+                <div class="logo-brand">
+                    <a href="Final project.html" class="footer-subheading">CareConnect - Your Healthcare & Maintenance
+                        Platform</a>
+                </div>
+                <p>Let's revolutionize the way you study with CareConnect - Your Healthcare & Maintenance Platform</p>
+
+                <div class="social-footer--icon">
+                    <a href="https://discord.gg/fDuFEfyyH" target="_blank">
+                        <i class="fa-brands fa-discord"></i>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=xAsWteYn1no/" target="_blank">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="https://wwww.instagram.com/thapatechnical/" target="_blank">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!--?? HTML FOOTER SECTION ENDS -->
+</body>
+
+</html>
